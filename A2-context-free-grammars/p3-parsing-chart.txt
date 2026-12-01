@@ -1,0 +1,7 @@
+| S |
+|     | T |
+| S |     | X |
+|     | T |     | T |
+| S,X |      | X |      | X |
+| A,T | A,T | B | A,T | B | A,T |
+| a   | a   | b   | a   | b   | a   |

@@ -1,0 +1,8 @@
+V = P S T A B
+T = a b
+start = P
+P -> S
+S -> SS | T
+T -> ATA | BTB | epsilon
+A -> a
+B -> b

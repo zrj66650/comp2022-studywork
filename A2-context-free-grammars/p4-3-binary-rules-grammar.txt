@@ -1,0 +1,10 @@
+V = P S T A B X Y
+T = a b
+start = P
+P -> S
+S -> SS | T
+T -> AX | BY | epsilon
+X -> TA
+Y -> TB
+A -> a
+B -> b

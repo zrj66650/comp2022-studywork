@@ -1,0 +1,73 @@
+做的不对
+
+0 a a r check_len1
+0 b b r check_len1
+0 c c r check_len1
+0 _ _ * halt-reject
+
+check_len a a r len2
+check_len b b r len2
+check_len c c r len2
+check_len _ _ * halt-reject
+
+len2 a a r len3
+len2 b b r len3
+len2 c c r len3
+len2 _ _ * halt-reject
+
+len3 a a r mark_u
+len3 b b r mark_u
+len3 c c r go_left_most
+len3 _ _ * halt-reject
+
+go_left_most a a l go_left_most
+go_left_most b b l go_left_most
+go_left_most c c l go_left_most
+go_left_most _ _ r mark_first
+
+mark_first a A r mark_second
+mark_first b B r mark_second
+mark_first c C r mark_second
+mark_first _ _ * halt-reject
+
+mark_second a A r mark_rest
+mark_second b B r mark_rest  
+mark_second c C r mark_rest
+mark_second _ _ * halt-reject
+
+mark_rest a A r mark_rest
+mark_rest b B r mark_rest
+mark_rest c C r mark_rest
+mark_rest * * l rewind_start
+
+rewind_start * * l rewind_start
+rewind_start _ _ r compare_loop
+
+compare_loop A a r find_match_a
+compare_loop B b r find_match_b  
+compare_loop C c r find_match_c
+compare_loop _ _ * halt-accept
+
+find_match_a X X r find_match_a
+find_match_a a a r find_match_a
+find_match_a b b r find_match_a
+find_match_a c c r find_match_a
+find_match_a _ _ * halt-reject
+find_match_a a A l rewind_to_compare
+
+find_match_b X X r find_match_b
+find_match_b a a r find_match_b
+find_match_b b b r find_match_b  
+find_match_b c c r find_match_b
+find_match_b _ _ * halt-reject
+find_match_b b B l rewind_to_compare
+
+find_match_c X X r find_match_c
+find_match_c a a r find_match_c
+find_match_c b b r find_match_c
+find_match_c c c r find_match_c
+find_match_c _ _ * halt-reject
+find_match_c c C l rewind_to_compare
+
+rewind_to_compare * * l rewind_to_compare
+rewind_to_compare _ _ r compare_loop

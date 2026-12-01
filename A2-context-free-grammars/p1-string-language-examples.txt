@@ -1,0 +1,2 @@
+abcd,aabbcd,abccdd,aabbccdd,aaabbbcccddd
+epsilon,abc,aabbcc,bcd,abcdd

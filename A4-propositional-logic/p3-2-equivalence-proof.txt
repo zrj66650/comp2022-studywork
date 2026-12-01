@@ -1,0 +1,19 @@
+   ((F | (G | H)) & (H | F))
+== (((F | G) | H) & (H | F)) ; Associative Laws
+== (((F | G) | H) & (F | H)) ; Commutative Laws
+== ((F | H) & ((F | G) | H)) ; Commutative Laws
+== (((F | H) & (F | G)) | ((F | H) & H)) ; Distributive Laws
+== (((F | H) & (F | G)) | (H & (F | H))) ; Commutative Laws
+== (((F | H) & (F | G)) | ((H & F) | (H & H))) ; Distributive Laws
+== (((F | H) & (F | G)) | ((H & F) | H)) ; Idempotent Laws
+== (((F | H) & (F | G)) | (H | (H & F))) ; Commutative Laws
+== (((F | H) & (F | G)) | H) ; Absorption Laws
+== ((F | (H & G)) | H) ; Distributive Laws
+== (F | ((H & G) | H)) ; Associative Laws
+== (F | (H | (H & G))) ; Commutative Laws
+== (F | H) ; Absorption Laws
+== (H | F) ; Commutative Laws
+== (H | (F | (F & G))) ; Absorption Laws
+== ((H | F) | (F & G)) ; AssociativeLaws
+== ((F & G) | (H | F)) ; Commutative Laws
+

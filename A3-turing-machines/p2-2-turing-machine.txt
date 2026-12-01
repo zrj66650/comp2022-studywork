@@ -1,0 +1,33 @@
+0 a a * cycle_scan
+0 b * * halt-reject
+0 c * * halt-reject
+0 _ * * halt-reject
+
+cycle_scan A A r cycle_scan
+cycle_scan B B r cycle_scan
+cycle_scan a A r find_b
+cycle_scan b b * prepare_next_round
+cycle_scan _ _ l find_ex
+
+go_leftmost a a l go_leftmost
+go_leftmost b b l go_leftmost
+go_leftmost A A l go_leftmost
+go_leftmost B B l go_leftmost
+go_leftmost _ _ r cycle_scan
+
+find_b a a r find_b
+find_b A A r find_b
+find_b B B r find_b
+find_b b B l go_leftmost
+find_b _  _ * halt-reject
+
+prepare_next_round b b l prepare_next_round
+prepare_next_round B B l prepare_next_round
+prepare_next_round A a l prepare_next_round
+prepare_next_round _ _ r cycle_scan
+
+find_ex A A l find_ex
+find_ex B B l find_ex
+find_ex a a * halt-reject
+find_ex b b * halt-reject
+find_ex _ _ * halt-accept

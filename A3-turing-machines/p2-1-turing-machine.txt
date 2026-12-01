@@ -1,0 +1,34 @@
+0 a A r find_last
+0 b B r find_last
+0 c C r find_last
+0 _ _ * halt-reject
+
+find_last a a r find_last
+find_last b b r find_last
+find_last c c r find_last
+find_last _ _ l last
+
+last a * * check_a
+last b * * check_b
+last c * * check_c
+
+check_a a a l check_a
+check_a b b l check_a
+check_a c c l check_a
+check_a A * * halt-reject
+check_a B * * halt-accept
+check_a C * * halt-accept
+
+check_b a a l check_b
+check_b b b l check_b
+check_b c c l check_b
+check_b A * * halt-accept
+check_b B * * halt-reject
+check_b C * * halt-accept
+
+check_c a a l check_c
+check_c b b l check_c
+check_c c c l check_c
+check_c A * * halt-accept
+check_c B * * halt-accept
+check_c C * * halt-reject

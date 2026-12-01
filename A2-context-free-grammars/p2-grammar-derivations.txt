@@ -1,0 +1,2 @@
+S => SS => ST => Sab => SSab => STab => Sabab => Tabab => ababab
+S => SS => SSS => SST => SSab => STab => Sabab => Tabab => ababab

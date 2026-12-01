@@ -1,0 +1,2 @@
+ba,bb,bba,aba,ababa
+epsilon,a,b,aa,ab

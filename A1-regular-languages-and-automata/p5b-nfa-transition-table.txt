@@ -1,0 +1,38 @@
+Alphabet = a b
+States = q0 qA0 qA1 qA2 qA3 qA4 qA5 qB0 qB1 qB2 qB3 qB4 qB5
+Start = q0
+Final = qA4 qB4
+q0 epsilon qA0
+q0 epsilon qB0
+qA0 a qA1
+qA0 a qA0
+qA0 b qA0
+qA1 a qA2
+qA1 a qA1
+qA1 b qA1
+qA2 a qA3
+qA2 a qA2
+qA2 b qA2
+qA3 a qA4
+qA3 a qA3
+qA3 b qA3
+qA4 a qA4
+qA4 b qA5
+qA5 a qA4
+qA5 b qA5
+qB0 b qB1
+qB0 b qB0
+qB0 a qB0
+qB1 b qB2
+qB1 b qB1
+qB1 a qB1
+qB2 b qB3
+qB2 b qB2
+qB2 a qB2
+qB3 b qB4
+qB3 b qB3
+qB3 a qB3
+qB4 b qB4
+qB4 a qB5
+qB5 b qB4
+qB5 a qB5

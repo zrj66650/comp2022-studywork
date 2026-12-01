@@ -1,0 +1,123 @@
+做的不对
+
+0 a a r 0
+0 b b r 0
+0 _ _ l findL
+
+findL b B l findL
+findL a a l findL
+findL _ _ r initL
+
+initL _ C r initL2
+initL2 _ _ l rewindL
+
+rewindL * * l rewindL
+rewindL _ _ r calcK
+
+calcK C _ r markHalf
+calcK _ _ l prepMain
+
+markHalf C _ r markHalf
+markHalf _ D l rewindK
+
+rewindK * * l rewindK
+rewindK _ _ r prepMain
+
+prepMain _ _ r main
+
+main D D r findMin
+main _ _ l output
+
+findMin a a r measure
+findMin A A r findMin
+findMin b b r findMin
+findMin _ _ l markMin
+
+measure a a r measure
+measure b b * compare
+measure A A * compare
+measure _ _ * compare
+
+compare * * l compare
+compare _ _ r compare2
+
+compare2 _ _ r compareLoop
+
+compareLoop a a r compareLoopA
+compareLoop b b * compareUpdate
+compareLoop A A * compareUpdate
+compareLoop _ _ * compareUpdate
+
+compareLoopA a a r compareLoopA
+compareLoopA b b * foundShorter
+compareLoopA A A * foundShorter
+compareLoopA _ _ * foundShorter
+
+foundShorter * * l foundShorter
+foundShorter _ _ r updateBest
+
+compareUpdate * * l compareUpdate
+compareUpdate _ _ r nextSegment
+
+updateBest * _ l updateBest
+updateBest _ _ l clearOldBest
+
+clearOldBest * * l clearOldBest
+clearOldBest _ _ r markBestPos
+
+markBestPos * * r markBestPos
+markBestPos _ @ r nextSegment
+
+nextSegment a a r nextSegment
+nextSegment A A r nextSegment
+nextSegment b b r nextSegment
+nextSegment _ _ l checkScanDone
+
+checkScanDone @ @ l checkScanDone
+checkScanDone * * l checkScanDone
+checkScanDone _ _ r findMin
+
+markMin @ _ l markMin
+markMin * * l markMin
+markMin _ _ r gotoBest
+
+gotoBest * * r gotoBest
+gotoBest _ _ l markSegStart
+
+markSegStart a A l returnAfterMark
+markSegStart * * l markSegStart
+
+returnAfterMark * * l returnAfterMark
+returnAfterMark _ _ r decK
+
+decK D _ l cleanupRound
+decK _ _ l output
+
+cleanupRound * * l cleanupRound
+cleanupRound _ _ r resetMarkers
+
+resetMarkers * * r resetMarkers
+resetMarkers _ _ r main
+
+output * _ l output
+output _ _ r findLastMarked
+
+findLastMarked A a r findLastMarked
+findLastMarked * * r findLastMarked
+findLastMarked _ _ l countAs
+
+countAs a a l countAs
+countAs _ _ r writeAs
+countAs * * l countAs
+
+writeAs a a r writeAs
+writeAs _ a l decCount
+writeAs * * r writeAs
+
+decCount a a l decCount
+decCount _ _ r checkDone
+decCount * * l decCount
+
+checkDone a a * halt
+checkDone _ _ * halt
+checkDone * * r writeAs

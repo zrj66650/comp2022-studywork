@@ -1,0 +1,23 @@
+   (A & (B <-> (A & ~B)))
+== (A & ((B -> (A & ~B)) & ((A & ~B) -> B))) ; Bi-conditionalLaw
+== (A & (B -> (A & ~B)) & ((A & ~B) -> B)) ; Associative Laws
+== (A & (~B | (A & ~B)) & ((A & ~B) -> B)) ; Conditional Law
+== (A & (~B | (A & ~B)) & (~(A & ~B) | B)) ; Conditional Law
+== (A & (~B | (A & ~B)) & ((~A | ~~B) | B)) ; De Morgan's laws
+== (A & (~B | (A & ~B)) & ((~A | B) | B)) ; Double Negation Law
+== (A & (~B | (A & ~B)) & (~A | (B | B))) ; AssociativeLaws
+== (A & (~B | (A & ~B)) & (~A | B)) ; Idempotent Laws
+== (A & (~B | (~B & A)) & (~A | B)) ; CommutativeLaws
+== (A & ~B & (~A | B)) ; Absorption Laws
+== (A & (~B & (~A | B))) ; Associative Laws
+== (A & ((~B & ~A) | (~B & B))) ; Distributive Laws
+== ((A & (~B & ~A)) | (A & (~B & B))) ; Distributive Laws
+== ((A & (~A & ~B)) | (A & (~B & B))) ; Commutative Laws
+== (((A & ~A) & ~B) | (A & (~B & B))) ; Associative Laws
+== ((falsum & ~B) | (A & (~B & B))) ; Constant Laws
+== ((falsum & ~B) | (A & (B & ~B))) ; Commutative Laws
+== ((falsum & ~B) | (A & falsum)) ; Constant Laws
+== ((~B & falsum) | (A & falsum)) ; Commutative Laws
+== (falsum | (A & falsum)) ; Unsatisfiability Law
+== (falsum | falsum) ; Unsatisfiability Law
+== falsum ; Idempotent Laws

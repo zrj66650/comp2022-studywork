@@ -1,0 +1,6 @@
+V = S X Y
+T = a b
+start = S
+S -> aXa | bXb | X
+X -> aaYaa | aa
+Y -> aYa | bYb | a | b | epsilon

@@ -1,0 +1,6 @@
+   (A -> (A -> G))
+== (A -> (~A | G)) ; Conditional Law
+== (~A | (~A | G)) ; Conditional Law
+== ((~A | ~A) | G) ; Associative Laws
+== (~A | G) ; Idempotent Laws
+== (A -> G) ; Conditional Law

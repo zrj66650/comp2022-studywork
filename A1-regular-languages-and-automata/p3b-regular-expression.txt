@@ -1,0 +1,1 @@
+(Sigma*baaSigma*aabSigma*)|(Sigma*aabSigma*baaSigma*)

@@ -1,0 +1,87 @@
+0 a a r go_left_most
+0 b b r go_left_most
+0 c c r go_left_most
+0 _ _ * halt-accept
+
+go_left_most a a l go_left_most
+go_left_most b b l go_left_most
+go_left_most c c l go_left_most
+go_left_most _ _ r start_process
+
+start_process a A r go_left_most1
+start_process A A r start_process
+start_process b b r start_process
+start_process B B r start_process
+start_process c c r start_process
+start_process C C r start_process
+start_process _ _ l go_left_most4
+
+go_left_most4 C C l go_left_most4
+go_left_most4 c c l go_left_most4
+go_left_most4 B B l go_left_most4
+go_left_most4 b b l go_left_most4
+go_left_most4 A A l go_left_most4
+go_left_most4 a a l go_left_most4
+go_left_most4 _ _ r verify_no_unmarked_c
+
+go_left_most1 C C l go_left_most1
+go_left_most1 c c l go_left_most1
+go_left_most1 B B l go_left_most1
+go_left_most1 b b l go_left_most1
+go_left_most1 A A l go_left_most1
+go_left_most1 a a l go_left_most1
+go_left_most1 _ _ r process_a
+
+process_a A A l go_left_most2
+process_a a a r process_a
+process_a b b r process_a
+process_a c c r process_a
+
+go_left_most2 C C l go_left_most2
+go_left_most2 c c l go_left_most2
+go_left_most2 B B l go_left_most2
+go_left_most2 b b l go_left_most2
+go_left_most2 A A l go_left_most2
+go_left_most2 a a l go_left_most2
+go_left_most2 _ _ r find_b_for_this_a
+
+find_b_for_this_a b B l go_left_most3
+find_b_for_this_a B B r find_b_for_this_a
+find_b_for_this_a a a r find_b_for_this_a
+find_b_for_this_a A A r find_b_for_this_a
+find_b_for_this_a c c r find_b_for_this_a
+find_b_for_this_a C C r find_b_for_this_a
+find_b_for_this_a _ _ l return_to_left_after_b_scan
+
+go_left_most3 C C l go_left_most3
+go_left_most3 c c l go_left_most3
+go_left_most3 B B l go_left_most3
+go_left_most3 b b l go_left_most3
+go_left_most3 A A l go_left_most3
+go_left_most3 a a l go_left_most3
+go_left_most3 _ _ r mark_c_for_b
+
+mark_c_for_b a a r mark_c_for_b
+mark_c_for_b A A r mark_c_for_b
+mark_c_for_b b b r mark_c_for_b
+mark_c_for_b B B r mark_c_for_b
+mark_c_for_b c C l go_left_most2
+mark_c_for_b C C r mark_c_for_b
+mark_c_for_b _ _ * halt-reject
+
+return_to_left_after_b_scan _ _ l return_to_left_after_b_scan
+return_to_left_after_b_scan C C l return_to_left_after_b_scan
+return_to_left_after_b_scan c c l return_to_left_after_b_scan
+return_to_left_after_b_scan B b l return_to_left_after_b_scan
+return_to_left_after_b_scan b b l return_to_left_after_b_scan
+return_to_left_after_b_scan A A l return_to_left_after_b_scan
+return_to_left_after_b_scan a a l return_to_left_after_b_scan
+return_to_left_after_b_scan _ _ r start_process
+
+verify_no_unmarked_c c c * halt-reject
+verify_no_unmarked_c C C r verify_no_unmarked_c
+verify_no_unmarked_c a a * halt-reject
+verify_no_unmarked_c A A r verify_no_unmarked_c
+verify_no_unmarked_c b b r verify_no_unmarked_c
+verify_no_unmarked_c B B r verify_no_unmarked_c
+verify_no_unmarked_c _ _ * halt-accept
